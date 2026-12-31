@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chúc Mừng Năm Mới 2027 — Xuân Đinh Mùi • Trọng Trung</title>
+  <meta name="description" content="Thiệp chúc mừng năm mới Xuân Đinh Mùi 2027 gửi từ Trọng Trung, kèm trải nghiệm rút quẻ Omikuji đầu năm." />
+  <meta name="theme-color" content="#8E1118" />
+
+  <!-- Open Graph / Social Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Chúc Mừng Năm Mới 2027 — Từ Trọng Trung" />
+  <meta property="og:description" content="Mở thiệp Xuân Đinh Mùi 2027 và lắc ống xăm rút quẻ may mắn đầu năm nhé!" />
+  <meta property="og:image" content="assets/goat-banner.jpg" />
+
+  <!-- Google Fonts (Vietnamese + Handwritten Penmanship + Japanese Seal Accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Charm:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+JP:wght@500;700&family=Playwrite+VN:wght@300;400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-cover-open">
+  <!-- Ambient Canvas: Apricot Petals, Gold Motes & Celebration Fireworks -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Washi Paper Grain Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       ACT 1: SEALED LUXURY RED ENVELOPE COVER
+       ========================================================= -->
+  <section id="cover-stage" class="cover-stage" aria-label="Bìa thiệp chúc mừng năm mới 2027">
+    <div class="cover-backdrop-pattern" aria-hidden="true"></div>
+
+    <div class="envelope-shell">
+      <article class="envelope-card" id="envelope-card">
+        <!-- Gold Corner Ornaments -->
+        <span class="corner-ornament tl" aria-hidden="true"></span>
+        <span class="corner-ornament tr" aria-hidden="true"></span>
+        <span class="corner-ornament bl" aria-hidden="true"></span>
+        <span class="corner-ornament br" aria-hidden="true"></span>
+
+        <div class="envelope-inner">
+          <p class="envelope-eyebrow">
+            <span class="diamond">◆</span>
+            <span>XUÂN ĐINH MÙI • 2027</span>
+            <span class="diamond">◆</span>
+          </p>
+
+          <!-- Goat 2027 Artwork Plate -->
+          <div class="envelope-art-frame">
+            <div class="envelope-art-bezel">
+              <img
+                id="cover-goat-img"
+                src="assets/goat-emblem.jpg"
+                alt="Biểu tượng Năm Đinh Mùi 2027"
+                class="envelope-art-img"
+              />
+              <div class="envelope-art-sheen" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="envelope-copy">
+            <div class="gold-divider" aria-hidden="true">
+              <span class="line"></span>
+              <span class="kanji-dot">丁未</span>
+              <span class="line"></span>
+            </div>
+            <h1 class="envelope-title">Thiệp Chúc Mừng Năm&nbsp;Mới</h1>
+            <p class="envelope-sender">Trân trọng gửi từ <strong>Trọng Trung</strong></p>
+          </div>
+
+          <!-- Interactive Wax / Hanko Seal Trigger -->
+          <div class="envelope-action">
+            <button type="button" id="open-card-btn" class="seal-open-btn">
+              <span class="seal-ring" aria-hidden="true"></span>
+              <span class="seal-kanji" aria-hidden="true">開</span>
+              <span class="seal-label">Mở Thiệp</span>
+            </button>
+            <p class="envelope-hint">Chạm để mở lời chúc &amp; rút quẻ đầu năm</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN EXPERIENCE (REVEALED AFTER OPENING ENVELOPE)
+       ========================================================= -->
+  <div id="main-experience" class="main-experience" aria-hidden="true">
+    <!-- Subtle Floating Sound Control (Bottom-Right Corner) -->
+    <button
+      type="button"
+      id="sound-toggle-btn"
+      class="floating-sound-btn"
+      aria-pressed="false"
+      aria-label="Bật hoặc tắt âm thanh hiệu ứng"
+      title="Bật / tắt âm thanh"
+    >
+      <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="22" y1="9" x2="16" y2="15"></line>
+        <line x1="16" y1="9" x2="22" y2="15"></line>
+      </svg>
+      <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <span id="sound-label" class="sr-only">Âm thanh</span>
+    </button>
+
+    <main class="page-shell">
+      <!-- =======================================================
+           ACT 2: GREETING LETTER SHEET WITH TILTED POSTAGE STAMP
+           ======================================================= -->
+      <section id="greeting-section" class="greeting-section reveal-item">
+        <article class="greeting-sheet">
+          <!-- Inner Corner Details -->
+          <span class="sheet-corner tl" aria-hidden="true"></span>
+          <span class="sheet-corner tr" aria-hidden="true"></span>
+          <span class="sheet-corner bl" aria-hidden="true"></span>
+          <span class="sheet-corner br" aria-hidden="true"></span>
+
+          <div class="letter-postcard-wrap">
+            <!-- LETTER HEADER -->
+            <div class="letter-header-copy">
+              <div class="section-kicker">
+                <span class="kicker-line"></span>
+                <span>THIỆP CHÚC TẾT NGUYÊN ĐÁN</span>
+              </div>
+
+              <h2 class="greeting-heading">
+                Chúc Mừng Năm Mới
+                <em>Xuân Đinh Mùi 2027</em>
+              </h2>
+
+              <p class="letter-salutation" id="greeting-salutation"></p>
+            </div>
+
+            <!-- LETTER TEXT BOX WITH TILTED POSTAGE STAMP OVERLAPPING ITS TOP-RIGHT CORNER -->
+            <div class="letter-body-stage">
+              <!-- PHOTO SLOT 1: TILTED POSTAGE STAMP OVERLAPPING LETTER CORNER -->
+              <div class="postage-stamp-cluster" aria-label="Tem thư ảnh chân dung Trọng Trung">
+                <!-- Vintage Circular Postmark Cancellation Ink -->
+                <svg class="postmark-svg" viewBox="0 0 160 96" fill="none" aria-hidden="true">
+                  <g stroke="#A4121A" stroke-opacity="0.86">
+                    <path d="M4 34 Q18 27, 32 34 T60 34" stroke-width="1.75" stroke-linecap="round" />
+                    <path d="M8 46 Q22 39, 36 46 T64 46" stroke-width="1.75" stroke-linecap="round" />
+                    <path d="M4 58 Q18 51, 32 58 T60 58" stroke-width="1.75" stroke-linecap="round" />
+                    <circle cx="106" cy="48" r="36" stroke-width="2.2" />
+                    <circle cx="106" cy="48" r="29" stroke-width="1.3" stroke-dasharray="3 2.5" />
+                  </g>
+                  <text x="106" y="40" text-anchor="middle" fill="#A4121A" fill-opacity="0.92" font-family="'Be Vietnam Pro', sans-serif" font-size="7.6" font-weight="700" letter-spacing="1.1">XUÂN 2027</text>
+                  <text x="106" y="55" text-anchor="middle" fill="#A4121A" fill-opacity="0.96" font-family="'Noto Serif JP', serif" font-size="11.5" font-weight="700">丁未</text>
+                  <text x="106" y="68" text-anchor="middle" fill="#A4121A" fill-opacity="0.9" font-family="'Be Vietnam Pro', sans-serif" font-size="6.9" font-weight="600" letter-spacing="0.8">VIỆT NAM</text>
+                </svg>
+
+                <!-- Perforated Postage Stamp Frame -->
+                <div class="postage-stamp-shadow">
+                  <div class="postage-stamp">
+                    <div class="stamp-meta-top">
+                      <span>BƯU CHÍNH VN</span>
+                      <span>丁未</span>
+                    </div>
+
+                    <div class="stamp-art-window" id="portrait-slot">
+                      <!-- Populated by JS: real image or styled stamp placeholder -->
+                    </div>
+
+                    <div class="stamp-meta-bottom">
+                      <span>XUÂN 2027</span>
+                      <strong>2027₫</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="handwritten-note-sheet">
+                <span class="note-washi-tape" aria-hidden="true"></span>
+                <div class="letter-body-box" id="greeting-paragraphs">
+                  <!-- Populated from js/config.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Signature & Red Hanko Seal -->
+            <div class="letter-signature-row">
+              <div class="signature-text">
+                <span class="sign-off" id="greeting-signoff"></span>
+                <strong class="sender-script" id="greeting-sender"></strong>
+                <span class="sign-date" id="greeting-date"></span>
+              </div>
+
+              <div class="hanko-stamp" aria-label="Dấu chữ ký Trọng Trung">
+                <img src="assets/signature-red.png" alt="Chữ ký Trọng Trung" class="hanko-signature-img" />
+              </div>
+            </div>
+
+            <div class="letter-cta-wrap">
+              <a href="#omikuji-section" class="btn-primary-crimson">
+                <span>Lắc Ống Xăm — Rút Quẻ 2027</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M10 4v12m0 0l-4.5-4.5M10 16l4.5-4.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- =======================================================
+           ACT 3: JAPANESE OMIKUJI FORTUNE DRAW
+           ======================================================= -->
+      <section id="omikuji-section" class="omikuji-section reveal-item">
+        <div class="shrine-divider" aria-hidden="true">
+          <span class="line"></span>
+          <span class="shrine-emblem">御神籤</span>
+          <span class="line"></span>
+        </div>
+
+        <div class="section-header-center">
+          <span class="micro-badge">OMIKUJI • RÚT QUẺ ĐẦU NĂM</span>
+          <h2 class="section-title">Gieo Quẻ Xuân Đinh Mùi 2027</h2>
+          <p class="section-lead">
+            Lắc nhẹ ống xăm gỗ để nhận một lá quẻ may mắn đầu xuân — vừa trang trọng, vừa có chút bất ngờ dành riêng cho bạn.
+          </p>
+        </div>
+
+        <div class="omikuji-stage">
+          <!-- Witty Repeat-Draw Toast -->
+          <div id="redraw-toast" class="redraw-toast" role="status" aria-live="polite" hidden></div>
+
+          <!-- Interactive Wooden Omikuji Box -->
+          <div class="omikuji-box-panel" id="omikuji-box-panel">
+            <div class="box-ambient-aura" aria-hidden="true"></div>
+
+            <button
+              type="button"
+              id="omikuji-cylinder-btn"
+              class="omikuji-cylinder-btn"
+              aria-label="Lắc ống xăm rút quẻ"
+            >
+              <div class="cylinder-rig" id="cylinder-rig">
+                <!-- Detailed Custom SVG Hexagonal Wooden Omikuji Cylinder WITH Stick Emerging Directly From The Hole -->
+                <svg class="omikuji-svg" viewBox="0 -68 220 378" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="woodLeft" x1="34" y1="60" x2="72" y2="275" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#D9B282" />
+                      <stop offset="1" stop-color="#B0814F" />
+                    </linearGradient>
+                    <linearGradient id="woodCenter" x1="72" y1="55" x2="148" y2="280" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#E8C79B" />
+                      <stop offset="0.55" stop-color="#CFA16C" />
+                      <stop offset="1" stop-color="#B5844F" />
+                    </linearGradient>
+                    <linearGradient id="woodRight" x1="148" y1="60" x2="186" y2="275" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#B3834E" />
+                      <stop offset="1" stop-color="#7F542C" />
+                    </linearGradient>
+                    <linearGradient id="woodTop" x1="42" y1="36" x2="178" y2="74" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#F2D7B0" />
+                      <stop offset="1" stop-color="#C3915B" />
+                    </linearGradient>
+                    <linearGradient id="brassBand" x1="34" y1="0" x2="186" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#9A7128" />
+                      <stop offset="0.32" stop-color="#F1D78B" />
+                      <stop offset="0.65" stop-color="#CFA044" />
+                      <stop offset="1" stop-color="#7D581B" />
+                    </linearGradient>
+                    <linearGradient id="crimsonCord" x1="0" y1="0" x2="1" y2="1">
+                      <stop stop-color="#C81E27" />
+                      <stop offset="1" stop-color="#7E0D14" />
+                    </linearGradient>
+                    <linearGradient id="bambooShaft" x1="103" y1="0" x2="117" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#E4C690" />
+                      <stop offset="0.48" stop-color="#FBF0D2" />
+                      <stop offset="1" stop-color="#C9A368" />
+                    </linearGradient>
+                    <linearGradient id="bambooRedTip" x1="110" y1="-48" x2="110" y2="-30" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#CB1D26" />
+                      <stop offset="1" stop-color="#8A0E16" />
+                    </linearGradient>
+                    <filter id="boxShadow" x="-15%" y="-10%" width="130%" height="130%">
+                      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#4A1A14" flood-opacity="0.22" />
+                    </filter>
+                    <!-- Exact Clip Path Following The Lower Curved Lip Of The Oval Hole (cx=110, cy=60, rx=13, ry=5.8) -->
+                    <clipPath id="stickHoleClip">
+                      <path d="M 74 -68 H 146 V 59.5 L 123 60 A 13 5.8 0 0 1 97 60 L 74 59.5 Z" />
+                    </clipPath>
+                  </defs>
+
+                  <!-- Soft Floor Shadow -->
+                  <ellipse cx="110" cy="292" rx="68" ry="11" fill="#4E251B" opacity="0.16" />
+
+                  <g filter="url(#boxShadow)">
+                    <!-- Hexagonal Wood Body: Left, Center, Right Facets -->
+                    <polygon points="44,64 74,78 74,274 44,258" fill="url(#woodLeft)" />
+                    <polygon points="74,78 146,78 146,274 74,274" fill="url(#woodCenter)" />
+                    <polygon points="146,78 176,64 176,258 146,274" fill="url(#woodRight)" />
+
+                    <!-- Subtle Wood Grain Lines -->
+                    <g stroke="#7C4E26" stroke-opacity="0.14" stroke-width="1">
+                      <line x1="58" y1="74" x2="58" y2="262" />
+                      <line x1="88" y1="82" x2="88" y2="270" />
+                      <line x1="132" y1="82" x2="132" y2="270" />
+                      <line x1="160" y1="74" x2="160" y2="262" />
+                    </g>
+
+                    <!-- Hexagonal Top Cap -->
+                    <polygon points="74,42 146,42 176,64 146,78 74,78 44,64" fill="url(#woodTop)" stroke="#A5733E" stroke-width="1.2" />
+
+                    <!-- Center Stick Aperture Hole -->
+                    <ellipse cx="110" cy="60" rx="14.5" ry="6.8" fill="#5D371B" opacity="0.45" />
+                    <ellipse cx="110" cy="60" rx="13.2" ry="6" fill="#2A140C" />
+                    <ellipse cx="110" cy="60.4" rx="11.4" ry="4.8" fill="#130805" />
+
+                    <!-- Top Brass Band -->
+                    <polygon points="44,82 74,95 146,95 176,82 176,92 146,105 74,105 44,92" fill="url(#brassBand)" opacity="0.92" />
+
+                    <!-- Bottom Brass Band -->
+                    <polygon points="44,242 74,256 146,256 176,242 176,252 146,266 74,266 44,252" fill="url(#brassBand)" opacity="0.92" />
+
+                    <!-- Traditional Front Paper Label (Omikuji Cartouche) -->
+                    <rect x="86" y="114" width="48" height="126" rx="3" fill="#FDF7E8" stroke="#9B161E" stroke-width="1.6" />
+                    <rect x="90" y="118" width="40" height="118" rx="1.5" fill="none" stroke="#D5A851" stroke-width="0.9" />
+
+                    <!-- Vertical Calligraphy 御神籤 -->
+                    <text x="110" y="150" text-anchor="middle" fill="#241915" font-family="'Noto Serif JP', serif" font-weight="700" font-size="22">御</text>
+                    <text x="110" y="182" text-anchor="middle" fill="#241915" font-family="'Noto Serif JP', serif" font-weight="700" font-size="22">神</text>
+                    <text x="110" y="214" text-anchor="middle" fill="#241915" font-family="'Noto Serif JP', serif" font-weight="700" font-size="22">籤</text>
+
+                    <!-- Tiny Crimson Hanko Mark on Label -->
+                    <rect x="103" y="221" width="14" height="11" rx="1.5" fill="#A5171F" />
+                    <text x="110" y="229.5" text-anchor="middle" fill="#FCEFD4" font-family="'Noto Serif JP', serif" font-size="7.5" font-weight="700">未</text>
+                  </g>
+
+                  <!-- Bamboo Fortune Stick Clipped To Emerge Directly Out Of The Oval Hole -->
+                  <g clip-path="url(#stickHoleClip)">
+                    <g id="svg-bamboo-stick" class="svg-bamboo-stick">
+                      <!-- Wooden Bamboo Shaft -->
+                      <rect x="102.5" y="-44" width="15" height="118" rx="3.2" fill="url(#bambooShaft)" stroke="#AA8244" stroke-width="1" />
+                      <!-- Painted Vermilion Top Tip -->
+                      <path d="M102.5 -40.8 A3.2 3.2 0 0 1 105.7 -44 H114.3 A3.2 3.2 0 0 1 117.5 -40.8 V-28 H102.5 Z" fill="url(#bambooRedTip)" />
+                      <!-- Subtle Gold Collar Line -->
+                      <line x1="103" y1="-27" x2="117" y2="-27" stroke="#E8C26A" stroke-width="1.2" />
+                      <!-- Vertical Kanji Stick Number -->
+                      <text id="stick-char-1" x="110" y="-11" text-anchor="middle" fill="#321F15" font-family="'Noto Serif JP', serif" font-size="11.5" font-weight="700">〇</text>
+                      <text id="stick-char-2" x="110" y="4" text-anchor="middle" fill="#321F15" font-family="'Noto Serif JP', serif" font-size="11.5" font-weight="700">八</text>
+                      <!-- Natural Shadow Where Stick Enters Aperture -->
+                      <rect x="102.5" y="53" width="15" height="14" fill="#1F0D07" opacity="0.34" />
+                    </g>
+                  </g>
+
+                  <!-- Crisp Front Rim Highlight Along Bottom Arc Of Aperture -->
+                  <path d="M 96.8 60.2 A 13.2 6 0 0 0 123.2 60.2" stroke="#E8C99D" stroke-opacity="0.72" stroke-width="1.2" fill="none" />
+
+                  <!-- Red Silk Cord Knot & Hanging Tassel on Right Edge -->
+                  <g class="tassel-group">
+                    <path d="M174 96 C188 100, 194 114, 190 132" stroke="url(#crimsonCord)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+                    <circle cx="177" cy="96" r="5" fill="#A8161E" stroke="#E5BE67" stroke-width="1.2" />
+                    <!-- Gold Tassel Cap -->
+                    <rect x="186" y="130" width="8" height="7" rx="2" fill="#E3BC65" />
+                    <!-- Tassel Threads -->
+                    <path d="M187 137 L184 176 M190 137 L190 180 M193 137 L196 176" stroke="#B61A22" stroke-width="2" stroke-linecap="round" />
+                  </g>
+                </svg>
+              </div>
+            </button>
+
+            <div class="box-controls">
+              <button type="button" id="draw-fortune-btn" class="btn-draw-omikuji">
+                <span class="btn-shimmer" aria-hidden="true"></span>
+                <span id="draw-btn-text">Lắc Ống Xăm Đầu Năm</span>
+              </button>
+              <p class="draw-subhint" id="shake-hint">
+                Bấm nút, chạm ống xăm, hoặc lắc điện thoại để gieo quẻ
+              </p>
+            </div>
+          </div>
+
+          <!-- ===================================================
+               UNFOLDED OMIKUJI PAPER FORTUNE SLIP
+               =================================================== -->
+          <div id="fortune-result-wrap" class="fortune-result-wrap" hidden>
+            <article id="fortune-slip" class="fortune-slip" aria-live="polite">
+              <div class="slip-inner-border">
+                <!-- Slip Top Header -->
+                <div class="slip-top-meta">
+                  <span>XUÂN ĐINH MÙI • 2027</span>
+                  <span class="slip-number-pill" id="slip-number">QUẺ SỐ 01</span>
+                </div>
+
+                <!-- Fortune Rank Hero -->
+                <div class="slip-rank-block" id="slip-rank-block">
+                  <div class="rank-kanji" id="slip-kanji">大吉</div>
+                  <div class="rank-title-row">
+                    <span class="rank-vi" id="slip-rank-vi">ĐẠI CÁT</span>
+                  </div>
+                </div>
+
+                <!-- Poetic 2-line Couplet -->
+                <blockquote class="slip-poem" id="slip-poem">
+                  <!-- Populated dynamically -->
+                </blockquote>
+
+                <!-- 4 Omikuji Aspects -->
+                <div class="slip-aspects" id="slip-aspects">
+                  <!-- Populated dynamically -->
+                </div>
+
+                <!-- Lucky Details Strip -->
+                <div class="slip-lucky-strip" id="slip-lucky-strip">
+                  <!-- Populated dynamically -->
+                </div>
+
+                <!-- PHOTO SLOT 2: SPECIAL VINTAGE CERTIFICATE FRAME & CIRCULAR RED APPROVAL STAMP -->
+                <div class="slip-stamp-footer">
+                  <div class="inspector-card-wrap">
+                    <span class="inspector-tape" aria-hidden="true"></span>
+                    <div class="inspector-card">
+                      <div class="inspector-photo-window" id="stamp-photo-slot">
+                        <!-- Populated from js/config.js -->
+                      </div>
+                      <span class="inspector-caption">CHỨNG NHẬN • 2027</span>
+                    </div>
+                  </div>
+
+                  <div class="stamp-copy">
+                    <span class="stamp-kicker">XÁC NHẬN CHÍNH CHỦ</span>
+                    <p class="stamp-title">Kiểm duyệt độ uy tín bởi <strong>Trọng Trung</strong></p>
+                  </div>
+
+                  <!-- Authentic Circular Red Ink Rubber Stamp -->
+                  <div class="circular-rubber-stamp" aria-label="Con dấu tròn Đã Duyệt bởi Trọng Trung">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <defs>
+                        <path id="sealTopArc" d="M 21,60 A 39,39 0 0,1 99,60" />
+                        <path id="sealBottomArc" d="M 16,60 A 44,44 0 0,0 104,60" />
+                      </defs>
+                      <!-- Outer & Inner Ink Rings -->
+                      <circle cx="60" cy="60" r="54" stroke="#A6141C" stroke-width="3.4" stroke-dasharray="180 2 90 1.5" />
+                      <circle cx="60" cy="60" r="48.5" stroke="#A6141C" stroke-width="1.2" />
+                      <circle cx="60" cy="60" r="30.5" stroke="#A6141C" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.72" />
+
+                      <!-- Curved Top & Bottom Stamp Inscriptions -->
+                      <text fill="#A6141C" font-family="'Be Vietnam Pro', sans-serif" font-size="8.0" font-weight="700" letter-spacing="1.4">
+                        <textPath href="#sealTopArc" startOffset="50%" text-anchor="middle">★ TRỌNG TRUNG ★</textPath>
+                      </text>
+                      <text fill="#A6141C" font-family="'Be Vietnam Pro', sans-serif" font-size="7.2" font-weight="600" letter-spacing="1.0">
+                        <textPath href="#sealBottomArc" startOffset="50%" text-anchor="middle">ĐINH MÙI • 2027</textPath>
+                      </text>
+
+                      <!-- Bold Central Stamp Banner -->
+                      <rect x="11" y="47" width="98" height="26" rx="4" fill="#FFFDF7" stroke="#A6141C" stroke-width="2.2" />
+                      <line x1="14" y1="50.2" x2="106" y2="50.2" stroke="#A6141C" stroke-width="0.7" opacity="0.7" />
+                      <line x1="14" y1="69.8" x2="106" y2="69.8" stroke="#A6141C" stroke-width="0.7" opacity="0.7" />
+                      <text x="60" y="64.5" text-anchor="middle" fill="#A6141C" font-family="'Be Vietnam Pro', sans-serif" font-size="13.2" font-weight="700" letter-spacing="1.4">ĐÃ DUYỆT</text>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Action Controls Below Slip -->
+            <div class="slip-actions">
+              <button type="button" id="download-slip-btn" class="btn-save-story">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Lưu Ảnh Quẻ (Story 9:16)</span>
+              </button>
+
+              <button type="button" id="redraw-fortune-btn" class="btn-secondary-outline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                <span>Rút Quẻ Khác</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           ACT 4: MINIMAL FESTIVE FOOTER
+           ======================================================= -->
+      <footer class="card-footer reveal-item">
+        <div class="footer-medallion">
+          <img src="assets/goat-emblem.jpg" alt="Đinh Mùi 2027" />
+        </div>
+
+        <p class="footer-quote" id="footer-closing-note"></p>
+
+        <div class="footer-actions">
+          <button type="button" id="fireworks-btn" class="btn-fireworks">
+            <span aria-hidden="true">✦</span>
+            <span>Thả Pháo Hoa 2027</span>
+          </button>
+
+          <button type="button" id="replay-cover-btn" class="btn-ghost-subtle">
+            Xem lại bìa thiệp
+          </button>
+        </div>
+
+        <p class="footer-credit">
+          Xuân Đinh Mùi 2027 • Gửi trao bình an từ <strong>Trọng Trung</strong>
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Export Toast Notification -->
+  <div id="global-toast" class="global-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
