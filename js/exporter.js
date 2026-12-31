@@ -338,8 +338,44 @@ export async function exportFortuneStory(fortune, config) {
   ctx.font = '500 22px "Be Vietnam Pro", sans-serif';
   ctx.fillText(`Thiệp Chúc Mừng Năm Mới 2027 • Từ ${config.senderName}`, W / 2, H - 56);
 
+  const filename = `que-xuan-2027-so-${fortune.id}.png`;
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+  const dataUrl = canvas.toDataURL('image/png');
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  if (isMobile) {
+    if (blob && typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+      const file = new File([blob], filename, { type: 'image/png' });
+      try {
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `Quẻ số ${fortune.id} — ${fortune.rankVi} (Xuân Đinh Mùi 2027)`,
+          });
+          return { mode: 'shared', dataUrl, file };
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          return { mode: 'cancelled', dataUrl, file };
+        }
+      }
+      return { mode: 'modal', dataUrl, file };
+    }
+    return { mode: 'modal', dataUrl, file: null };
+  }
+
+  // Desktop: direct PNG download
   const link = document.createElement('a');
-  link.download = `que-xuan-2027-so-${fortune.id}.png`;
-  link.href = canvas.toDataURL('image/png');
-  link.click();
+  link.download = filename;
+  if (blob) {
+    const objectUrl = URL.createObjectURL(blob);
+    link.href = objectUrl;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 4000);
+  } else {
+    link.href = dataUrl;
+    link.click();
+  }
+  return { mode: 'downloaded', dataUrl, file: null };
 }

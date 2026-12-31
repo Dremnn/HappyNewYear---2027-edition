@@ -46,6 +46,13 @@ const els = {
   fireworksBtn: document.getElementById('fireworks-btn'),
   replayCoverBtn: document.getElementById('replay-cover-btn'),
   globalToast: document.getElementById('global-toast'),
+
+  storyModal: document.getElementById('story-modal'),
+  storyModalBackdrop: document.getElementById('story-modal-backdrop'),
+  storyModalClose: document.getElementById('story-modal-close'),
+  storyModalDoneBtn: document.getElementById('story-modal-done-btn'),
+  storyModalImg: document.getElementById('story-modal-img'),
+  storyModalShareBtn: document.getElementById('story-modal-share-btn'),
 };
 
 const state = {
@@ -54,6 +61,7 @@ const state = {
   drawCount: 0,
   lastFortuneId: null,
   currentFortune: null,
+  lastExportFile: null,
   lastShakeAt: 0,
   toastTimer: null,
 };
@@ -221,9 +229,13 @@ function drawFortune() {
     els.redrawToast.hidden = false;
   }
 
-  // Hide previous slip if visible
-  els.fortuneResultWrap.hidden = true;
-  els.fortuneResultWrap.classList.remove('is-unfolded');
+  // Softly dim existing slip instead of abruptly collapsing page height (prevents iOS scroll jump / black flash)
+  const hadSlipVisible = !els.fortuneResultWrap.hidden;
+  if (hadSlipVisible) {
+    els.fortuneResultWrap.classList.add('is-refreshing');
+  } else {
+    els.fortuneResultWrap.classList.remove('is-unfolded');
+  }
 
   // Lock button & start shaking physics
   els.drawFortuneBtn.disabled = true;
@@ -254,6 +266,7 @@ function drawFortune() {
   setTimeout(() => {
     renderFortuneSlip(chosen);
     els.fortuneResultWrap.hidden = false;
+    els.fortuneResultWrap.classList.remove('is-refreshing');
 
     requestAnimationFrame(() => {
       els.fortuneResultWrap.classList.add('is-unfolded');
@@ -315,6 +328,18 @@ function showToast(message) {
   }, 2800);
 }
 
+function openStoryModal(dataUrl, file) {
+  state.lastExportFile = file || null;
+  els.storyModalImg.src = dataUrl;
+  const canShareFile = Boolean(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+  els.storyModalShareBtn.hidden = !canShareFile;
+  els.storyModal.hidden = false;
+}
+
+function closeStoryModal() {
+  els.storyModal.hidden = true;
+}
+
 function triggerInitialReveals() {
   const items = document.querySelectorAll('.reveal-item');
   if (!('IntersectionObserver' in window)) {
@@ -365,12 +390,33 @@ function bindEvents() {
     if (!state.currentFortune) return;
     try {
       els.downloadSlipBtn.disabled = true;
-      await exportFortuneStory(state.currentFortune, CARD_CONFIG);
-      showToast('Đã tải ảnh quẻ Story 9:16 thành công!');
+      const result = await exportFortuneStory(state.currentFortune, CARD_CONFIG);
+      if (result.mode === 'downloaded') {
+        showToast('Đã tải ảnh quẻ Story 9:16 thành công!');
+      } else if (result.mode === 'shared') {
+        showToast('Đã lưu / chia sẻ ảnh quẻ thành công!');
+      } else if (result.mode === 'modal') {
+        openStoryModal(result.dataUrl, result.file);
+      }
     } catch {
       showToast('Không thể xuất ảnh lúc này, bạn thử chụp màn hình nhé.');
     } finally {
       els.downloadSlipBtn.disabled = false;
+    }
+  });
+
+  els.storyModalClose.addEventListener('click', closeStoryModal);
+  els.storyModalDoneBtn.addEventListener('click', closeStoryModal);
+  els.storyModalBackdrop.addEventListener('click', closeStoryModal);
+  els.storyModalShareBtn.addEventListener('click', async () => {
+    if (!state.lastExportFile || !navigator.share) return;
+    try {
+      await navigator.share({
+        files: [state.lastExportFile],
+        title: 'Quẻ Xuân Đinh Mùi 2027',
+      });
+    } catch {
+      // User dismissed share sheet; they can still long-press the image
     }
   });
 
